@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intent-mocap"
+version = "1.0.0"
+description = "Video to synchronized 3D body, hand, head, iris-gaze, 52 ARKit facial-expression & semantic intent capture with reusable Modal GPU runners."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+face = ["opencv-python>=4.8", "mediapipe>=0.10.14"]
+hands = ["opencv-python>=4.8", "mediapipe>=0.10.14"]
+modal = ["modal>=0.64"]
+all = ["opencv-python>=4.8", "mediapipe>=0.10.14", "modal>=0.64", "pillow>=10.0"]
+
+[project.scripts]
+intent-mocap = "intent_mocap.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["intent_mocap*"]
